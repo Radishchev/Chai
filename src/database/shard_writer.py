@@ -2,7 +2,7 @@ import struct
 from pathlib import Path
 
 
-ROW_STRUCT = struct.Struct("<QBB11I")
+ROW_STRUCT = struct.Struct("<QHH11I")
 
 
 class ShardWriter:
@@ -18,8 +18,12 @@ class ShardWriter:
 
     def write_rows(self, rows):
 
+        buf = bytearray()
+
         for row in rows:
-            self.write(self.pack(*row))
+            buf += self.pack(*row)
+
+        self.write(buf)
 
     def close(self):
 

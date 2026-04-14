@@ -14,8 +14,7 @@ class Aggregator:
         time_bucket: int | None,
     ) -> None:
 
-        # packed key
-        key = (pos << 16) | (bucket << 8) | move
+        key = (pos << 32) | (bucket << 16) | move
 
         stats = self.data.get(key)
 
@@ -41,9 +40,9 @@ class Aggregator:
 
         for key, stats in self.data.items():
 
-            move = key & 0xFF
-            bucket = (key >> 8) & 0xFF
-            pos = key >> 16
+            move = key & 0xFFFF
+            bucket = (key >> 16) & 0xFFFF
+            pos = key >> 32
 
             rows.append((pos, bucket, move, *stats))
 
