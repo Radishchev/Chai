@@ -3,7 +3,7 @@ class Aggregator:
     __slots__ = ("data",)
 
     def __init__(self):
-        self.data: dict = {}
+        self.data = {}
 
     def update(
         self,
@@ -13,8 +13,12 @@ class Aggregator:
         result: str | None,
         time_bucket: int | None,
     ) -> None:
-        key = (pos, bucket, move)
+
+        # packed key
+        key = (pos << 16) | (bucket << 8) | move
+
         stats = self.data.get(key)
+
         if stats is None:
             stats = [0] * 11
             self.data[key] = stats
@@ -26,16 +30,23 @@ class Aggregator:
         elif result == "0-1":
             stats[3] += 1
         else:
-            stats[2] += 1   # draw or unknown
+            stats[2] += 1
 
         if time_bucket is not None:
             stats[4 + time_bucket] += 1
 
-    def flush(self) -> list[tuple]:
-   
-        rows = [
-            (pos, bucket, move, *stats)
-            for (pos, bucket, move), stats in self.data.items()
-        ]
+    def flush(self):
+
+        rows = []
+
+        for key, stats in self.data.items():
+
+            move = key & 0xFF
+            bucket = (key >> 8) & 0xFF
+            pos = key >> 16
+
+            rows.append((pos, bucket, move, *stats))
+
         self.data.clear()
+
         return rows

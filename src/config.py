@@ -6,19 +6,20 @@ DATA_DIR     = BASE_DIR / "data"
 DATASET_DIR  = DATA_DIR / "datasets"
 DATABASE_DIR = DATA_DIR / "databases"
 LOG_DIR      = BASE_DIR / "logs"
+SHARD_DIR = DATA_DIR / "shards"
 
 DATABASE_DIR.mkdir(parents=True, exist_ok=True)
 LOG_DIR.mkdir(parents=True, exist_ok=True)
 
 DB_FILE = DATABASE_DIR / "chess_stats.db"
 
-WORKERS = max(1, mp.cpu_count() - 1)
+WORKERS = 10
 
-GAME_BATCH_SIZE = 500
+GAME_BATCH_SIZE = 600
 
-QUEUE_SIZE = 40
+QUEUE_SIZE = 32
 
-WRITE_BATCH = 500_000
+WRITE_BATCH = 60000
 
 RATING_BUCKET_SIZE = 100
 

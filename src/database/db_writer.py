@@ -14,6 +14,7 @@ class DBWriter:
         cur.execute("PRAGMA cache_size      = -262144")   # 256 MB page cache
         cur.execute("PRAGMA temp_store      = MEMORY")
         cur.execute("PRAGMA wal_autocheckpoint = 10000")
+        cur.execute("PRAGMA mmap_size = 30000000000")
         self._batch_count = 0
 
     _UPSERT = """
@@ -44,6 +45,7 @@ class DBWriter:
         if self._batch_count % _CHECKPOINT_EVERY == 0:
             self.conn.execute("PRAGMA wal_checkpoint(PASSIVE)")
 
+    
     def close(self) -> None:
         self.conn.execute("PRAGMA wal_checkpoint(TRUNCATE)")
         self.conn.close()
