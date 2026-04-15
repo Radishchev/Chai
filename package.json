@@ -1,0 +1,25 @@
+{
+  "name": "chai",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Radishchev/Chai.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Radishchev/Chai/issues"
+  },
+  "homepage": "https://github.com/Radishchev/Chai#readme",
+  "dependencies": {
+    "chess.js": "^1.4.0",
+    "chessboardjs": "^0.0.1"
+  }
+}

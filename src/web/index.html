@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+<title>Data Driven Chess Bot</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/chessboard-js/1.0.0/chessboard-1.0.0.min.css">
+
+<style>
+
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: #f4f4f4;
+}
+
+#controls {
+    margin: 20px;
+}
+
+#board {
+    width: 520px;
+    margin: 20px auto;
+}
+
+button {
+    padding: 8px 14px;
+    cursor: pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Data Driven Chess Bot</h1>
+
+<div id="controls">
+
+<label>Bot Rating:</label>
+
+<select id="rating"></select>
+
+<button onclick="startGame()">Start Game</button>
+
+</div>
+
+<div style="display:flex; justify-content:center; gap:40px; align-items:flex-start;">
+
+    <div id="board"></div>
+
+    <div id="stats" style="width:300px; text-align:left;">
+        <h3>Position Statistics</h3>
+        <div id="moveStats"></div>
+    </div>
+
+    <div style="width:220px; text-align:left;">
+        <h3>Bot Decision</h3>
+        <div id="botInfo">Waiting for bot...</div>
+    </div>
+
+</div>
+
+<!-- jQuery (required by chessboard.js) -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- chess.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+
+<!-- chessboard.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chessboard-js/1.0.0/chessboard-1.0.0.min.js"></script>
+
+<!-- your frontend code -->
+<script src="/static/app.js"></script>
+
+</body>
+</html>
+
